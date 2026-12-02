@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CHESSORA — An immersive introduction to the world of chess." />
+    <meta name="theme-color" content="#101114" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>CHESSORA — The Art of Chess</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+<div id="app">
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Persistent brand signature / home button -->
+    <a href="#home" class="site-logo" aria-label="CHESSORA — return home">
+        <span class="site-logo-text">CHE<span class="logo-s1">S</span><span class="logo-s2">S</span>ORA</span>
+    </a>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-background"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-vignette"></div>
+
+            <div
+                    class="hero-scene"
+                    id="explore"
+                    aria-label="Interactive three-dimensional chessboard"
+            >
+                <div class="scene-loading">
+                    <span class="loading-symbol">♟</span>
+                    <span>Preparing the board…</span>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    An Introduction to the World of Chess
+                </div>
+
+                <h1>It begins<br /><span>with a move.</span></h1>
+
+                <p class="hero-description">
+                    A board of sixty-four squares. Six kinds of pieces.
+                    A game shaped by centuries of thought.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="explore.html" class="button-primary">
+                        Explore the Pieces <span>↗</span>
+                    </a>
+                    <a href="#journey" class="button-secondary">
+                        Discover CHESSORA
+                    </a>
+                </div>
+            </div>
+
+            <a
+                    href="#about"
+                    class="scroll-indicator"
+                    aria-label="Scroll down"
+                    title="Scroll down"
+            >
+                <span class="scroll-indicator-line"></span>
+                <span class="scroll-indicator-icon">↓</span>
+            </a>
+        </section>
+
+        <section class="intro section" id="about">
+            <div class="intro-content">
+                <p class="section-label">A Game Through the Ages</p>
+
+                <h2>Centuries pass.<br /><em>The board remains.</em></h2>
+
+                <div class="history-copy">
+                    <p>
+                        Chess has travelled a remarkable distance. Its earliest known
+                        ancestor, <em>chaturanga</em>, took shape in India around the
+                        sixth century. Played on a board and built around different
+                        kinds of military units, it introduced ideas that would
+                        eventually become familiar to players across the world.
+                    </p>
+
+                    <p>
+                        From India, the game travelled into Persia, where it became
+                        known as <em>shatranj</em>. Persian players gave it new language
+                        and traditions. After the expansion of the Arab world, chess
+                        spread through the Middle East and North Africa, becoming a
+                        respected part of intellectual and cultural life.
+                    </p>
+
+                    <p>
+                        The game reached Europe through several routes, including
+                        the Iberian Peninsula and the Mediterranean. Over the following
+                        centuries, its pieces and rules gradually changed. Around the
+                        end of the fifteenth century, the queen and bishop gained much
+                        of the power they have today, giving rise to a faster and more
+                        dynamic game.
+                    </p>
+
+                    <p>
+                        Since then, chess has crossed languages, borders and generations.
+                        Its equipment has changed little: a board, a set of pieces,
+                        and two minds facing one another. Its possibilities, however,
+                        remain almost endless.
+                    </p>
+                </div>
+            </div>
+
+            <div class="intro-mark">♞</div>
+        </section>
+
+        <section class="journey-section" id="journey">
+            <div class="journey-heading">
+                <div>
+                    <p class="section-label">Three Ways Into the Game</p>
+                    <h2>Find your<br /><em>starting point.</em></h2>
+                </div>
+
+                <p class="journey-description">
+                    Start with the pieces, understand the rules, or discover
+                    the ideas behind the opening.
+                </p>
+            </div>
+
+            <div class="destination-grid">
+                <a href="explore.html" class="destination-card">
+                    <div class="card-number">01</div>
+                    <div class="destination-icon">♘</div>
+                    <p class="card-kicker">The Pieces</p>
+                    <h3>Explore the Board</h3>
+                    <p>Meet the six pieces and discover how each one moves.</p>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="learn.html" class="destination-card featured-card">
+                    <div class="card-number">02</div>
+                    <div class="destination-icon">♙</div>
+                    <p class="card-kicker">The Foundations</p>
+                    <h3>Learn Chess</h3>
+                    <p>Understand the board, the rules, and how a game works.</p>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="golden-moves.html" class="destination-card">
+                    <div class="card-number">03</div>
+                    <div class="destination-icon">♕</div>
+                    <p class="card-kicker">The Opening</p>
+                    <h3>8 Golden Moves</h3>
+                    <p>Discover the value of the centre and the development of pieces.</p>
+                    <span class="card-arrow">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <p class="section-label">CHESSORA</p>
+            <h2>A world of chess.<br /><em>One move at a time.</em></h2>
+            <p class="closing-tagline">The game that never ends.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-brand" href="#home">
+            CHES<span class="footer-gold-s">S</span>ORA
+        </a>
+        <p class="footer-tagline">The Art of Chess.</p>
+        <span class="footer-copy">© 2026 CHESSORA</span>
+    </footer>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

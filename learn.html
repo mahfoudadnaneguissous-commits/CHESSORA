@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11120f">
+    <link rel="stylesheet" href="/src/learn.css">
+    <title>Learn Chess — CHESSORA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta
+            name="description"
+            content="Discover the rules and ideas of chess through interactive lessons."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+    />
+</head>
+
+<body>
+<a href="/index.html" class="site-logo" aria-label="CHESSORA — return home">
+    <span class="site-logo-text">CHE<span class="logo-s1">S</span><span class="logo-s2">S</span>ORA</span>
+</a>
+<div class="learn-page">
+
+    <header class="learn-header">
+        <a href="explore.html" class="back-link">
+            <span>Explore</span>
+            <span class="back-arrow">↗</span>
+        </a>
+    </header>
+
+    <main class="learn-main">
+
+        <section class="lesson-intro">
+            <div class="intro-label">
+                <span class="gold-dot"></span>
+                THE ESSENTIALS
+            </div>
+
+            <h1>Learn the <em>game.</em></h1>
+
+            <p>
+                Every move has a purpose.
+                Begin with the board, then discover the rules.
+            </p>
+        </section>
+
+        <section class="learning-space">
+
+            <aside class="lesson-sidebar">
+
+                <div class="sidebar-top">
+                    <span class="sidebar-label">YOUR JOURNEY</span>
+                    <span class="lesson-count" id="lesson-count">01 / 10</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <nav class="lesson-navigation" id="lesson-navigation">
+                    <!-- Created by JavaScript -->
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <span class="sidebar-symbol">♞</span>
+                    <span>ONE MOVE AT A TIME.</span>
+                </div>
+
+            </aside>
+
+            <section class="lesson-content">
+
+                <div class="lesson-text">
+
+                    <div class="lesson-number" id="lesson-number">
+                        LESSON 01
+                    </div>
+
+                    <h2 id="lesson-title">
+                        The chessboard
+                    </h2>
+
+                    <p class="lesson-description" id="lesson-description">
+                        Sixty-four squares. Eight files. Eight ranks.
+                        Every game begins here.
+                    </p>
+
+                    <div class="lesson-details" id="lesson-details">
+                        <!-- Created by JavaScript -->
+                    </div>
+
+                    <div class="lesson-hint" id="lesson-hint">
+                        <span class="hint-symbol">✦</span>
+                        <span>Select a square to discover its coordinates.</span>
+                    </div>
+
+                    <div class="lesson-controls">
+                        <button
+                                class="lesson-button previous-button"
+                                id="previous-lesson"
+                                disabled
+                        >
+                            <span>←</span>
+                            Previous
+                        </button>
+
+                        <button
+                                class="lesson-button next-button"
+                                id="next-lesson"
+                        >
+                            Next lesson
+                            <span>→</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="board-area">
+
+                    <div class="board-topline">
+                        <span id="board-caption">THE BOARD</span>
+                        <span class="board-status" id="board-status">
+                                WHITE TO MOVE
+                            </span>
+                    </div>
+
+                    <div class="chessboard-frame">
+                        <div id="learn-3d-board" class="learn-3d-board"></div>
+                    </div>
+
+                    <div class="board-footer">
+                            <span id="board-instruction">
+                                Select a square
+                            </span>
+
+                        <button id="reset-board" class="reset-board">
+                            Reset board ↺
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="learn-footer">
+        <span>CHESSORA</span>
+        <span>THE ART OF CHESS</span>
+        <span>© 2026</span>
+    </footer>
+
+</div>
+
+<script type="module" src="/src/learn.js"></script>
+</body>
+</html>

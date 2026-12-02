@@ -1,0 +1,2086 @@
+
+/* =========================================
+   CHESSORA — 8 GOLDEN MOVES
+========================================= */
+
+:root {
+    --golden-bg: #11120f;
+    --golden-surface: #191a16;
+    --golden-surface-light: #20211c;
+
+    --golden-ivory: #e8dfca;
+    --golden-muted: #999384;
+
+    --golden-gold: #b99a65;
+    --golden-gold-light: #e4c68d;
+
+    --golden-line: rgba(201, 177, 131, 0.17);
+    --golden-green: #9cbd83;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--golden-bg);
+    color: var(--golden-ivory);
+    font-family: "DM Sans", sans-serif;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--golden-gold-light);
+    outline-offset: 4px;
+}
+
+.golden-page {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.golden-header {
+    height: 82px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--golden-line);
+}
+
+.golden-brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--golden-ivory);
+    transition: color 0.25s ease;
+}
+
+.golden-brand:hover {
+    color: var(--golden-gold-light);
+}
+
+.golden-header-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--golden-muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.golden-header-line {
+    width: 30px;
+    height: 1px;
+    background: var(--golden-line);
+}
+
+.golden-back-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--golden-muted);
+    font-size: 11px;
+
+    transition: color 0.25s ease;
+}
+
+.golden-back-link span {
+    color: var(--golden-gold);
+    font-size: 17px;
+}
+
+.golden-back-link:hover {
+    color: var(--golden-gold-light);
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.golden-intro {
+    position: relative;
+    padding: 78px 20px 65px;
+    text-align: center;
+
+    background:
+            radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(185, 154, 101, 0.095),
+                    transparent 65%
+            );
+}
+
+.golden-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    color: var(--golden-gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.golden-eyebrow span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--golden-gold);
+    box-shadow: 0 0 12px rgba(185, 154, 101, 0.5);
+}
+
+.golden-intro h1 {
+    margin-top: 19px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.golden-intro h1 em {
+    color: var(--golden-gold-light);
+    font-weight: 400;
+}
+
+.golden-intro-description {
+    max-width: 490px;
+    margin: 20px auto 0;
+
+    color: var(--golden-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.golden-intro-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+
+    margin-top: 29px;
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.7px;
+}
+
+.golden-meta-divider {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--golden-gold);
+}
+
+/* =========================================
+   SIDE SELECTION
+========================================= */
+
+.golden-side-selection {
+    width: min(900px, 88%);
+    margin: 0 auto;
+    padding: 15px 0 85px;
+
+    text-align: center;
+}
+
+.golden-selection-heading h2 {
+    margin-top: 15px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 400;
+}
+
+.golden-selection-heading h2 em {
+    color: var(--golden-gold-light);
+    font-weight: 400;
+}
+
+.golden-selection-heading > p:last-child {
+    max-width: 430px;
+    margin: 13px auto 0;
+
+    color: var(--golden-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.golden-side-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-top: 35px;
+}
+
+.golden-side-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 245px;
+    padding: 30px 25px;
+
+    border: 1px solid var(--golden-line);
+    background:
+            radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(185, 154, 101, 0.09),
+                    transparent 75%
+            ),
+            var(--golden-surface);
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+            border-color 0.3s ease,
+            background 0.3s ease,
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+.golden-side-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(228, 198, 141, 0.6);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.golden-side-piece {
+    color: var(--golden-gold-light);
+    font-size: 47px;
+    line-height: 1.2;
+}
+
+.golden-side-name {
+    margin-top: 14px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    color: var(--golden-ivory);
+}
+
+.golden-side-description {
+    max-width: 260px;
+    margin-top: 9px;
+
+    color: var(--golden-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.golden-side-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 24px;
+
+    color: var(--golden-gold-light);
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.golden-side-action span {
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+
+.golden-side-card:hover .golden-side-action span {
+    transform: translateX(5px);
+}
+
+.golden-side-black {
+    background:
+            radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(185, 154, 101, 0.045),
+                    transparent 75%
+            ),
+            #151612;
+}
+
+.golden-selection-note {
+    margin-top: 28px;
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   LEARNING AREA
+========================================= */
+
+.golden-learning-area {
+    width: min(1360px, 88%);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.golden-learning-area[hidden],
+.golden-side-selection[hidden],
+.golden-closing[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   PROGRESS HEADER
+========================================= */
+
+.golden-progress-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 17px;
+}
+
+.golden-section-label {
+    color: var(--golden-gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.golden-progress-title {
+    margin-top: 8px;
+    color: var(--golden-muted);
+    font-size: 11px;
+}
+
+.golden-progress-count {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    color: var(--golden-gold-light);
+}
+
+.golden-progress-count span:last-child {
+    color: var(--golden-muted);
+    font-size: 18px;
+}
+
+.golden-progress-separator {
+    color: var(--golden-muted);
+    font-size: 17px;
+}
+
+/* =========================================
+   NUMBERED PROGRESS
+========================================= */
+
+.golden-progress-steps {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-bottom: 25px;
+    padding: 8px 0;
+}
+
+/* Progress line */
+
+.golden-progress-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 2px;
+
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+
+    transform: translateY(-50%);
+}
+
+.golden-progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--golden-gold);
+    transition: width 0.45s ease;
+}
+
+/*
+   These styles support progress elements
+   generated dynamically by goldenMoves.js.
+*/
+
+.golden-progress-step {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--golden-line);
+    border-radius: 50%;
+
+    background: var(--golden-surface);
+    color: var(--golden-muted);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+
+    transition:
+            background 0.3s ease,
+            border-color 0.3s ease,
+            color 0.3s ease;
+}
+
+.golden-progress-step.active {
+    border-color: var(--golden-gold);
+    background: var(--golden-gold);
+    color: #17150f;
+    box-shadow: 0 0 15px rgba(185, 154, 101, 0.2);
+}
+
+.golden-progress-step.completed {
+    border-color: var(--golden-green);
+    background: rgba(156, 189, 131, 0.12);
+    color: var(--golden-green);
+}
+.golden-progress-step:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.golden-progress-step:not(:disabled) {
+    cursor: pointer;
+}
+
+.golden-progress-step:not(:disabled):hover {
+    border-color: var(--golden-gold-light);
+    transform: translateY(-2px);
+}
+
+.golden-progress-step.locked {
+    opacity: 0.5;
+}
+
+/* Alternative generated step class names */
+
+.golden-step {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--golden-line);
+    border-radius: 50%;
+
+    background: var(--golden-surface);
+    color: var(--golden-muted);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+}
+
+.golden-step.active {
+    border-color: var(--golden-gold);
+    background: var(--golden-gold);
+    color: #17150f;
+}
+
+.golden-step.completed {
+    border-color: var(--golden-green);
+    color: var(--golden-green);
+}
+
+/* =========================================
+   WORKSPACE
+========================================= */
+
+.golden-workspace {
+    display: grid;
+    grid-template-columns:
+        minmax(260px, 0.78fr)
+        minmax(350px, 1fr);
+
+    align-items: center;
+    gap: clamp(28px, 4vw, 60px);
+
+    min-height: 620px;
+    margin-top: 10px;
+    padding: clamp(25px, 3vw, 42px);
+
+    border: 1px solid var(--golden-line);
+
+    background:
+            radial-gradient(
+                    ellipse at 80% 45%,
+                    rgba(185, 154, 101, 0.055),
+                    transparent 55%
+            ),
+            var(--golden-surface);
+}
+
+/* =========================================
+   LESSON CONTENT
+========================================= */
+
+.golden-lesson {
+    min-width: 0;
+    max-width: 430px;
+}
+
+.golden-lesson-topline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.6px;
+}
+
+.golden-lesson-topline span:first-child {
+    color: var(--golden-gold);
+}
+
+.golden-lesson-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--golden-gold);
+}
+
+.golden-lesson h2 {
+    margin-top: 19px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(36px, 3.6vw, 49px);
+    font-weight: 500;
+    line-height: 1.02;
+}
+
+.golden-lesson-description {
+    margin-top: 18px;
+
+    color: var(--golden-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   MOVE DISPLAY
+========================================= */
+
+.golden-move-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 25px;
+    padding: 13px 15px;
+
+    border: 1px solid var(--golden-line);
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.golden-move-label {
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.6px;
+}
+
+.golden-move-value {
+    color: var(--golden-gold-light);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+}
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.golden-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin-top: 25px;
+}
+
+.golden-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.golden-detail-marker {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    margin-top: 5px;
+
+    border: 1px solid var(--golden-gold);
+    transform: rotate(45deg);
+}
+
+.golden-detail-item p {
+    color: var(--golden-ivory);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   GOLDEN INSIGHT / HINT
+========================================= */
+
+.golden-insight {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 14px;
+
+    border-left: 1px solid var(--golden-gold);
+    background: rgba(185, 154, 101, 0.055);
+}
+
+.golden-insight-icon {
+    color: var(--golden-gold);
+    font-size: 14px;
+}
+
+.golden-insight-content {
+    min-width: 0;
+}
+
+.golden-insight-label {
+    color: var(--golden-gold);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.golden-insight p {
+    margin-top: 7px;
+
+    color: var(--golden-muted);
+    font-size: 10px;
+    line-height: 1.75;
+}
+
+.golden-insight p[hidden] {
+    display: none !important;
+}
+
+.golden-hint-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 9px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--golden-gold-light);
+    font-size: 9px;
+
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.golden-hint-button:hover {
+    color: var(--golden-ivory);
+}
+
+.golden-hint-button span {
+    font-size: 13px;
+}
+
+/* =========================================
+   OBJECTIVE
+========================================= */
+
+.golden-objective {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.golden-objective-marker {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+    background: var(--golden-gold);
+}
+
+.golden-objective p {
+    color: var(--golden-muted);
+    font-size: 9px;
+    line-height: 1.75;
+}
+
+/* =========================================
+   LESSON ACTIONS
+========================================= */
+
+.golden-lesson-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin-top: 23px;
+}
+
+.golden-reset-position {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 11px;
+
+    border: 1px solid var(--golden-line);
+    background: transparent;
+
+    color: var(--golden-gold-light);
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition:
+            border-color 0.25s ease,
+            background 0.25s ease;
+}
+
+.golden-reset-position:hover {
+    border-color: var(--golden-gold);
+    background: rgba(185, 154, 101, 0.07);
+}
+
+.golden-lesson-instruction {
+    color: var(--golden-muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LESSON CONTROLS
+========================================= */
+
+.golden-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.golden-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 41px;
+    padding: 10px 14px;
+
+    border: 1px solid var(--golden-line);
+    background: transparent;
+
+    font-size: 9px;
+    cursor: pointer;
+
+    transition:
+            background 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            transform 0.25s ease;
+}
+
+.golden-button:hover:not(:disabled) {
+    border-color: var(--golden-gold);
+    color: var(--golden-gold-light);
+}
+
+.golden-button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.golden-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.golden-button span {
+    font-size: 15px;
+}
+
+.golden-next {
+    border-color: var(--golden-gold);
+    background: var(--golden-gold);
+    color: #17150f;
+}
+
+.golden-next:hover:not(:disabled) {
+    border-color: var(--golden-gold-light);
+    background: var(--golden-gold-light);
+    color: #17150f;
+}
+
+/* =========================================
+   3D BOARD
+========================================= */
+
+.golden-board-area {
+    width: 100%;
+    max-width: 570px;
+    min-width: 0;
+    justify-self: center;
+}
+
+.golden-board-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.6px;
+}
+
+.golden-board-heading span:last-child {
+    color: var(--golden-gold);
+    text-align: right;
+}
+
+.golden-board-frame {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+    padding: 5px;
+
+    background: linear-gradient(
+            135deg,
+            #a17b43,
+            #d2b77f,
+            #6f5737
+    );
+
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+}
+
+.golden-board {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    background: #11120f;
+
+    touch-action: none;
+}
+
+.golden-board canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+.golden-board-loading,
+.golden-board-error {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    background: #11120f;
+    color: var(--golden-muted);
+    text-align: center;
+    pointer-events: none;
+}
+
+.golden-board-loading span,
+.golden-board-error span {
+    color: var(--golden-gold);
+    font-size: 35px;
+}
+
+.golden-board-loading p,
+.golden-board-error p {
+    font-size: 10px;
+}
+
+.golden-board-error small {
+    font-size: 9px;
+}
+
+.golden-board-corner {
+    position: absolute;
+    right: 13px;
+    bottom: 11px;
+    z-index: 2;
+
+    color: rgba(228, 198, 141, 0.65);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    pointer-events: none;
+}
+
+.golden-board-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 13px;
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.1px;
+}
+
+.golden-reset-button {
+    display: block;
+    margin: 18px auto 0;
+    padding: 8px 12px;
+
+    border: 1px solid transparent;
+    background: transparent;
+
+    color: var(--golden-gold);
+    font-size: 9px;
+
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.golden-reset-button:hover {
+    color: var(--golden-gold-light);
+}
+
+/* =========================================
+   CLOSING
+========================================= */
+
+.golden-closing {
+    position: relative;
+
+    margin-top: 80px;
+    padding: 80px 20px 90px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--golden-line);
+
+    background:
+            radial-gradient(
+                    ellipse at 50% 100%,
+                    rgba(185, 154, 101, 0.075),
+                    transparent 65%
+            );
+}
+
+.golden-closing-symbol {
+    margin-bottom: 22px;
+
+    color: var(--golden-gold);
+    font-size: 35px;
+}
+
+.golden-closing h2 {
+    margin-top: 17px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(37px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.golden-closing h2 em {
+    color: var(--golden-gold-light);
+    font-weight: 400;
+}
+
+.golden-closing > p:not(.golden-section-label) {
+    max-width: 490px;
+    margin: 20px auto 0;
+
+    color: var(--golden-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.golden-restart-link {
+    margin-top: 28px;
+    padding: 11px 15px;
+
+    border: 1px solid var(--golden-line);
+    background: transparent;
+
+    color: var(--golden-gold-light);
+    font-size: 10px;
+
+    cursor: pointer;
+    transition:
+            border-color 0.25s ease,
+            background 0.25s ease;
+}
+
+.golden-restart-link:hover {
+    border-color: var(--golden-gold);
+    background: rgba(185, 154, 101, 0.08);
+}
+
+.golden-restart-link span {
+    margin-left: 9px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.golden-footer {
+    width: 86%;
+    max-width: 1360px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin: auto;
+    padding: 23px 0 27px;
+
+    border-top: 1px solid var(--golden-line);
+
+    color: var(--golden-muted);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.golden-footer a {
+    color: var(--golden-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .golden-learning-area {
+        width: 91%;
+    }
+
+    .golden-workspace {
+        grid-template-columns:
+            minmax(230px, 0.8fr)
+            minmax(280px, 1fr);
+
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .golden-lesson h2 {
+        font-size: 39px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 780px) {
+    .golden-header {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .golden-header-center {
+        display: none;
+    }
+
+    .golden-intro {
+        padding: 58px 20px 45px;
+    }
+
+    .golden-side-selection {
+        width: 91%;
+        padding-bottom: 60px;
+    }
+
+    .golden-learning-area {
+        width: 91%;
+    }
+
+    .golden-workspace {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        padding: 22px;
+    }
+
+    .golden-lesson {
+        max-width: none;
+    }
+
+    .golden-lesson h2 {
+        font-size: 43px;
+    }
+
+    .golden-board-area {
+        width: 100%;
+        max-width: 540px;
+    }
+
+    .golden-closing {
+        margin-top: 55px;
+        padding: 65px 20px 70px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+    .golden-header {
+        padding: 0 5%;
+    }
+
+    .golden-brand {
+        font-size: 22px;
+    }
+
+    .golden-back-link {
+        font-size: 9px;
+    }
+
+    .golden-intro h1 {
+        font-size: 49px;
+    }
+
+    .golden-intro-description {
+        font-size: 11px;
+    }
+
+    .golden-intro-meta {
+        gap: 9px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .golden-side-options {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .golden-side-card {
+        min-height: 220px;
+    }
+
+    .golden-workspace {
+        padding: 16px;
+    }
+
+    .golden-progress-step,
+    .golden-step {
+        width: 25px;
+        height: 25px;
+        font-size: 11px;
+    }
+
+    .golden-lesson h2 {
+        font-size: 39px;
+    }
+
+    .golden-controls {
+        gap: 8px;
+    }
+
+    .golden-button {
+        flex: 1;
+        padding: 10px 9px;
+        font-size: 8px;
+    }
+
+    .golden-board-heading {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .golden-board-footer {
+        font-size: 7px;
+        letter-spacing: 0.6px;
+    }
+
+    .golden-footer {
+        width: 90%;
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .golden-footer a {
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ENTRANCE ANIMATIONS */
+
+.golden-learning-area:not([hidden]) {
+    animation: goldenEntrance 0.65s ease both;
+}
+
+.golden-side-selection:not([hidden]) {
+    animation: goldenEntrance 0.65s ease both;
+}
+
+.golden-closing:not([hidden]) {
+    animation: goldenEntrance 0.65s ease both;
+}
+
+@keyframes goldenEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CHESSORA — VISUAL REFINEMENT
+========================================= */
+
+/* WIDER LEARNING AREA */
+
+.golden-learning-area {
+    width: min(1500px, 94%);
+    padding-bottom: 65px;
+}
+
+/* PROGRESS HEADER */
+
+.golden-progress-header {
+    margin-bottom: 25px;
+}
+
+.golden-section-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.golden-progress-title {
+    font-size: 13px;
+}
+
+.golden-progress-count {
+    font-size: 32px;
+}
+
+/* BIGGER NUMBERED PROGRESS */
+
+.golden-progress-steps {
+    margin-bottom: 35px;
+    padding: 12px 0;
+}
+
+.golden-progress-track {
+    height: 3px;
+}
+
+.golden-progress-step {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    border-width: 1.5px;
+}
+
+.golden-progress-step.active {
+    box-shadow: 0 0 22px rgba(185, 154, 101, 0.35);
+}
+
+/* SPACIOUS WORKSPACE */
+
+.golden-workspace {
+    grid-template-columns:
+        minmax(340px, 0.9fr)
+        minmax(480px, 1.1fr);
+
+    gap: clamp(40px, 5vw, 85px);
+
+    min-height: 720px;
+    padding: clamp(35px, 4vw, 60px);
+    margin-top: 15px;
+}
+
+/* LESSON EXPLANATION */
+
+.golden-lesson {
+    max-width: 490px;
+}
+
+.golden-lesson-topline {
+    font-size: 10px;
+    letter-spacing: 2px;
+    gap: 12px;
+}
+
+.golden-lesson h2 {
+    margin-top: 23px;
+    font-size: clamp(43px, 4vw, 58px);
+    line-height: 1.05;
+}
+
+.golden-lesson-description {
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* MOVE DISPLAY */
+
+.golden-move-display {
+    margin-top: 30px;
+    padding: 18px 20px;
+}
+
+.golden-move-label {
+    font-size: 10px;
+}
+
+.golden-move-value {
+    font-size: 30px;
+}
+
+/* LESSON DETAILS */
+
+.golden-details {
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.golden-detail-item {
+    gap: 14px;
+}
+
+.golden-detail-marker {
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+}
+
+.golden-detail-item p {
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+/* HINT / GOLDEN INSIGHT */
+
+.golden-insight {
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+    border-left-width: 3px;
+    background: rgba(185, 154, 101, 0.075);
+}
+
+.golden-insight-icon {
+    font-size: 19px;
+}
+
+.golden-insight-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.golden-insight p {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.golden-hint-button {
+    margin-top: 13px;
+    font-size: 11px;
+    gap: 10px;
+}
+
+/* OBJECTIVE */
+
+.golden-objective {
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.golden-objective-marker {
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+}
+
+.golden-objective p {
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* LESSON ACTIONS */
+
+.golden-lesson-actions {
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.golden-reset-position {
+    padding: 11px 14px;
+    font-size: 11px;
+}
+
+.golden-lesson-instruction {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION BUTTONS */
+
+.golden-controls {
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.golden-button {
+    min-height: 47px;
+    padding: 12px 19px;
+    font-size: 11px;
+}
+
+/* BIGGER 3D CHESSBOARD */
+
+.golden-board-area {
+    max-width: 680px;
+}
+
+.golden-board-heading {
+    margin-bottom: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.golden-board-frame {
+    padding: 7px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.48);
+}
+
+.golden-board-footer {
+    margin-top: 17px;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.golden-reset-button {
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+/* =========================================
+   TABLET REFINEMENT
+========================================= */
+
+@media (max-width: 1100px) {
+    .golden-learning-area {
+        width: 92%;
+    }
+
+    .golden-workspace {
+        grid-template-columns:
+            minmax(270px, 0.85fr)
+            minmax(350px, 1.15fr);
+
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .golden-board-area {
+        max-width: 540px;
+    }
+
+    .golden-lesson h2 {
+        font-size: 43px;
+    }
+}
+
+/* =========================================
+   MOBILE REFINEMENT
+========================================= */
+
+@media (max-width: 780px) {
+    .golden-learning-area {
+        width: 92%;
+    }
+
+    .golden-progress-steps {
+        margin-bottom: 25px;
+    }
+
+    .golden-progress-step {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .golden-workspace {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .golden-lesson {
+        max-width: none;
+    }
+
+    .golden-lesson h2 {
+        font-size: 45px;
+    }
+
+    .golden-lesson-description {
+        font-size: 13px;
+    }
+
+    .golden-detail-item p {
+        font-size: 12px;
+    }
+
+    .golden-insight p {
+        font-size: 12px;
+    }
+
+    .golden-board-area {
+        max-width: 600px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+    .golden-progress-step {
+        width: 27px;
+        height: 27px;
+        font-size: 11px;
+    }
+
+    .golden-progress-steps {
+        padding: 9px 0;
+    }
+
+    .golden-workspace {
+        padding: 18px;
+        gap: 30px;
+    }
+
+    .golden-lesson h2 {
+        font-size: 39px;
+    }
+
+    .golden-lesson-description {
+        font-size: 12px;
+    }
+
+    .golden-move-value {
+        font-size: 25px;
+    }
+
+    .golden-insight {
+        padding: 15px;
+    }
+
+    .golden-controls {
+        margin-top: 22px;
+    }
+
+    .golden-button {
+        font-size: 9px;
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   CHESSORA — BLACK & GOLD PROGRESS
+========================================= */
+
+.golden-progress-steps {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 12px 0;
+}
+
+.golden-progress-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(185, 154, 101, 0.22);
+    transform: translateY(-50%);
+}
+
+.golden-progress-fill {
+    height: 100%;
+    background: var(--golden-gold);
+    transition: width 0.45s ease;
+}
+
+.golden-progress-step {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: 2.5px solid var(--golden-gold);
+    border-radius: 50%;
+
+    background: #11120f;
+    color: var(--golden-gold-light);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-weight: 500;
+
+    box-shadow: 0 0 0 3px var(--golden-surface);
+
+    transition:
+            border-color 0.3s ease,
+            color 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
+}
+
+/* ACTIVE LESSON */
+
+.golden-progress-step.active {
+    border: 3px solid var(--golden-gold-light);
+    background: #11120f;
+    color: var(--golden-gold-light);
+
+    box-shadow:
+            0 0 0 3px var(--golden-surface),
+            0 0 15px rgba(228, 198, 141, 0.25);
+}
+
+/* COMPLETED LESSONS */
+
+.golden-progress-step.completed {
+    border-color: var(--golden-gold);
+    background: #11120f;
+    color: var(--golden-gold-light);
+}
+
+/* LOCKED LESSONS */
+
+.golden-progress-step:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* HOVER */
+
+.golden-progress-step:not(:disabled):hover {
+    border-color: var(--golden-gold-light);
+    color: #f1d6a3;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .golden-progress-step {
+        width: 27px;
+        height: 27px;
+        font-size: 12px;
+    }
+}
+/* =========================================
+   CHESSORA — PERSISTENT SITE LOGO
+   Same design and position as homepage
+========================================= */
+
+.site-logo {
+    position: fixed;
+    z-index: 100;
+    top: 32px;
+    right: 5%;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ivory);
+    text-decoration: none;
+    transition:
+            opacity var(--duration-button) var(--ease-luxury),
+            transform var(--duration-button) var(--ease-luxury),
+            letter-spacing var(--duration-slow) var(--ease-luxury);
+    will-change: opacity, transform;
+    mix-blend-mode: difference;
+}
+
+.site-logo:hover {
+    opacity: 0.75;
+    transform: translateY(-1px);
+    letter-spacing: 4.5px;
+}
+
+.site-logo:active {
+    opacity: 0.5;
+    transform: translateY(0);
+}
+
+.site-logo-text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    transition: letter-spacing var(--duration-slow) var(--ease-luxury);
+}
+
+.logo-s1 {
+    color: inherit;
+}
+
+.logo-s2 {
+    color: var(--gold-light);
+    transition: color var(--duration-normal) var(--ease-out);
+}
+
+.site-logo:hover .logo-s2 {
+    color: var(--gold);
+}
+
+/* Same responsive positioning */
+
+@media (max-width: 1050px) {
+    .site-logo {
+        top: 24px;
+        right: 5%;
+    }
+
+    .site-logo-text {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-logo {
+        top: 20px;
+        right: 6%;
+    }
+
+    .site-logo-text {
+        font-size: 12px;
+        letter-spacing: 2.5px;
+    }
+}
+
+/* =========================================
+   CHESSORA — FULL PAGE SIZE REFINEMENT
+========================================= */
+
+/* INTRODUCTION */
+
+.golden-intro {
+    padding: 90px 20px 78px;
+}
+
+.golden-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3.5px;
+}
+
+.golden-intro h1 {
+    margin-top: 23px;
+    font-size: clamp(58px, 7vw, 88px);
+}
+
+.golden-intro-description {
+    max-width: 560px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.golden-intro-meta {
+    margin-top: 35px;
+    gap: 20px;
+    font-size: 9px;
+}
+
+/* WHITE / BLACK SELECTION */
+
+.golden-side-selection {
+    width: min(1050px, 92%);
+    padding: 20px 0 100px;
+}
+
+.golden-selection-heading h2 {
+    margin-top: 18px;
+    font-size: clamp(44px, 5vw, 62px);
+}
+
+.golden-selection-heading > p:last-child {
+    max-width: 500px;
+    margin-top: 17px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.golden-side-options {
+    gap: 25px;
+    margin-top: 42px;
+}
+
+.golden-side-card {
+    min-height: 285px;
+    padding: 38px 30px;
+}
+
+.golden-side-piece {
+    font-size: 56px;
+}
+
+.golden-side-name {
+    margin-top: 17px;
+    font-size: 33px;
+}
+
+.golden-side-description {
+    max-width: 300px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.golden-side-action {
+    padding-top: 28px;
+    font-size: 9px;
+}
+
+.golden-selection-note {
+    margin-top: 33px;
+    font-size: 9px;
+}
+
+/* FOOTER */
+
+.golden-footer {
+    width: 94%;
+    max-width: 1500px;
+    padding: 28px 0 32px;
+    font-size: 9px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .golden-intro {
+        padding: 75px 20px 65px;
+    }
+
+    .golden-side-selection {
+        width: 92%;
+    }
+
+    .golden-side-card {
+        min-height: 265px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 780px) {
+    .golden-intro {
+        padding: 65px 20px 50px;
+    }
+
+    .golden-intro h1 {
+        font-size: clamp(48px, 8vw, 65px);
+    }
+
+    .golden-side-selection {
+        padding-bottom: 65px;
+    }
+
+    .golden-side-card {
+        min-height: 250px;
+        padding: 30px 22px;
+    }
+
+    .golden-footer {
+        width: 91%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 520px) {
+    .golden-intro {
+        padding: 55px 18px 42px;
+    }
+
+    .golden-intro h1 {
+        font-size: 49px;
+    }
+
+    .golden-intro-description {
+        font-size: 12px;
+    }
+
+    .golden-selection-heading h2 {
+        font-size: 42px;
+    }
+
+    .golden-side-card {
+        min-height: 230px;
+    }
+
+    .golden-footer {
+        font-size: 7px;
+    }
+}
+/* FIX — CHESSORA LOGO */
+.site-logo .logo-s2 {
+    color: var(--golden-gold-light) !important;
+}
+
+/* Remove the old header logo */
+.golden-header .golden-brand {
+    display: none !important;
+}/* CHESSORA — FIXED LOGO */
+.site-logo {
+    position: fixed;
+    top: 32px;
+    right: 5%;
+    z-index: 1000;
+}
+
+.site-logo-text {
+    color: var(--golden-ivory);
+}
+
+.site-logo .logo-s1 {
+    color: var(--golden-ivory);
+}
+
+.site-logo .logo-s2 {
+    color: var(--golden-gold-light) !important;
+}

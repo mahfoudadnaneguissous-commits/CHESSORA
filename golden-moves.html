@@ -1,0 +1,396 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+            name="description"
+            content="Discover eight essential opening principles through an interactive 3D chess journey with CHESSORA."
+    />
+    <meta name="theme-color" content="#11120f" />
+    <link rel="stylesheet" href="/src/goldenMoves.css" />
+    <title>CHESSORA — 8 Golden Moves</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+    />
+</head>
+
+<body>
+<a href="/index.html" class="site-logo" aria-label="CHESSORA — return home">
+    <span class="site-logo-text">CHE<span class="logo-s1">S</span><span class="logo-s2">S</span>ORA</span>
+</a>
+<div class="golden-page">
+
+    <!-- HEADER -->
+
+    <header class="golden-header">
+        <a href="/index.html" class="golden-back-link">
+            <span>←</span>
+            Back to Home
+        </a>
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <section class="golden-intro">
+            <p class="golden-eyebrow">
+                <span></span>
+                THE ART OF THE OPENING
+            </p>
+
+            <h1>
+                8 Golden <em>Moves.</em>
+            </h1>
+
+            <p class="golden-intro-description">
+                Every great game begins with a plan.
+                Discover eight essential opening principles,
+                one move at a time.
+            </p>
+
+            <div class="golden-intro-meta">
+                <span>08 LESSONS</span>
+                <span class="golden-meta-divider"></span>
+                <span>ONE JOURNEY</span>
+                <span class="golden-meta-divider"></span>
+                <span>INTERACTIVE 3D BOARD</span>
+            </div>
+        </section>
+
+        <!-- SIDE SELECTION -->
+
+        <section class="golden-side-selection" id="side-selection">
+
+            <div class="golden-selection-heading">
+                <p class="golden-section-label">BEGIN YOUR JOURNEY</p>
+
+                <h2>
+                    Choose your <em>side.</em>
+                </h2>
+
+                <p>
+                    Will you lead the opening as White,
+                    or learn to respond as Black?
+                </p>
+            </div>
+
+            <div class="golden-side-options">
+
+                <button
+                        type="button"
+                        class="golden-side-card"
+                        id="choose-white"
+                >
+                    <span class="golden-side-piece">♔</span>
+                    <span class="golden-side-name">Play as White</span>
+                    <span class="golden-side-description">
+                        Take the initiative and make the first move.
+                    </span>
+                    <span class="golden-side-action">
+                        START AS WHITE <span>→</span>
+                    </span>
+                </button>
+
+                <button
+                        type="button"
+                        class="golden-side-card golden-side-black"
+                        id="choose-black"
+                >
+                    <span class="golden-side-piece">♚</span>
+                    <span class="golden-side-name">Play as Black</span>
+                    <span class="golden-side-description">
+                        Respond to White and build your position.
+                    </span>
+                    <span class="golden-side-action">
+                        START AS BLACK <span>→</span>
+                    </span>
+                </button>
+
+            </div>
+
+            <p class="golden-selection-note">
+                EIGHT PRINCIPLES · ONE MOVE AT A TIME
+            </p>
+
+        </section>
+
+        <!-- LEARNING EXPERIENCE -->
+
+        <section
+                class="golden-learning-area"
+                id="learning-experience"
+                hidden
+        >
+
+            <!-- PROGRESS HEADER -->
+
+            <div class="golden-progress-header">
+
+                <div>
+                    <p class="golden-section-label">YOUR JOURNEY</p>
+
+                    <p class="golden-progress-title">
+                        Eight steps to a stronger opening.
+                    </p>
+                </div>
+
+                <div class="golden-progress-count">
+                    <span id="progress-current">01</span>
+                    <span class="golden-progress-separator">/</span>
+                    <span>08</span>
+                </div>
+
+            </div>
+
+            <!-- NUMBERED PROGRESS -->
+
+            <div class="golden-progress-steps" id="progress-steps">
+
+                <div class="golden-progress-track">
+                    <div
+                            class="golden-progress-fill"
+                            id="progress-fill"
+                    ></div>
+                </div>
+
+            </div>
+
+            <!-- WORKSPACE -->
+
+            <div class="golden-workspace">
+
+                <!-- LESSON PANEL -->
+
+                <article class="golden-lesson">
+
+                    <div class="golden-lesson-topline">
+                        <span id="lesson-number">LESSON 01</span>
+                        <span class="golden-lesson-dot"></span>
+                        <span id="lesson-category">FOUNDATIONS</span>
+                    </div>
+
+                    <h2 id="lesson-title">
+                        Claim the centre.
+                    </h2>
+
+                    <p
+                            class="golden-lesson-description"
+                            id="lesson-description"
+                    >
+                        The centre is the heart of the chessboard.
+                        Begin by occupying it with a central pawn.
+                    </p>
+
+                    <!-- TARGET MOVE -->
+
+                    <div class="golden-move-display">
+                        <span class="golden-move-label">YOUR OBJECTIVE</span>
+
+                        <span
+                                id="lesson-move"
+                                class="golden-move-value"
+                        >
+                            1. e4
+                        </span>
+                    </div>
+
+                    <!-- LESSON DETAILS -->
+
+                    <div
+                            class="golden-details"
+                            id="lesson-details"
+                    ></div>
+
+                    <!-- HIDDEN HINT -->
+
+                    <div class="golden-insight">
+
+                        <span class="golden-insight-icon">✦</span>
+
+                        <div class="golden-insight-content">
+
+                            <span class="golden-insight-label">
+                                GOLDEN INSIGHT
+                            </span>
+
+                            <p id="lesson-hint" hidden>
+                                A strong opening begins by fighting
+                                for the central squares.
+                            </p>
+
+                            <button
+                                    type="button"
+                                    class="golden-hint-button"
+                                    id="hint-button"
+                            >
+                                Reveal hint <span>↗</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OBJECTIVE -->
+
+                    <div class="golden-objective">
+
+                        <span class="golden-objective-marker"></span>
+
+                        <p id="lesson-objective">
+                            Understand why controlling the centre
+                            gives your pieces more freedom.
+                        </p>
+
+                    </div>
+
+                    <!-- BOARD ACTIONS -->
+
+                    <div class="golden-lesson-actions">
+
+                        <button
+                                type="button"
+                                class="golden-reset-position"
+                                id="reset-position-button"
+                        >
+                            ↺ Reset position
+                        </button>
+
+                        <span class="golden-lesson-instruction" id="lesson-instruction">
+                            Select a piece and make your move.
+                        </span>
+
+                    </div>
+
+                    <!-- NAVIGATION -->
+
+                    <div class="golden-controls">
+
+                        <button
+                                type="button"
+                                class="golden-button golden-previous"
+                                id="previous-button"
+                                disabled
+                        >
+                            <span>←</span>
+                            Previous
+                        </button>
+
+                        <button
+                                type="button"
+                                class="golden-button golden-next"
+                                id="next-button"
+                                disabled
+                        >
+                            Next lesson
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- 3D BOARD -->
+
+                <div class="golden-board-area">
+
+                    <div class="golden-board-heading">
+
+                        <span>THE CHESSBOARD</span>
+
+                        <span id="board-status">
+                            WHITE'S OPENING PLAN
+                        </span>
+
+                    </div>
+
+                    <div class="golden-board-frame">
+
+                        <div
+                                class="golden-board"
+                                id="golden-board"
+                                aria-label="Three-dimensional chessboard"
+                        >
+                            <div class="golden-board-loading">
+                                <span>♟</span>
+                                <p>Preparing the board...</p>
+                            </div>
+                        </div>
+
+                        <div class="golden-board-corner">
+                            CHESSORA
+                        </div>
+
+                    </div>
+
+                    <div class="golden-board-footer">
+                        <span id="board-player-label">PLAYING AS WHITE</span>
+                        <span>DRAG TO ROTATE · SCROLL TO ZOOM</span>
+                    </div>
+
+                    <button
+                            type="button"
+                            class="golden-reset-button"
+                            id="reset-button"
+                    >
+                        ↺ Restart the journey
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMPLETION -->
+
+        <section class="golden-closing" id="completion-section" hidden>
+
+            <div class="golden-closing-symbol">♕</div>
+
+            <p class="golden-section-label">
+                THE BEGINNING OF MASTERY
+            </p>
+
+            <h2>
+                Eight moves.<br />
+                <em>A lifetime of possibilities.</em>
+            </h2>
+
+            <p>
+                Remember: these principles are guides, not a fixed recipe.
+                Every position asks you to think, observe, and adapt.
+            </p>
+
+            <button
+                    type="button"
+                    class="golden-restart-link"
+                    id="closing-restart-button"
+            >
+                Experience the journey again <span>↗</span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="golden-footer">
+        <a href="index.html">CHESSORA</a>
+        <span>THE ART OF CHESS.</span>
+        <span>© 2026 CHESSORA</span>
+    </footer>
+
+</div>
+
+<script type="module" src="/src/goldenMoves.js"></script>
+</body>
+</html>

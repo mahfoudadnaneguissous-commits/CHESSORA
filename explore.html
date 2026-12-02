@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11120f">
+    <meta name="description" content="Explore the six chess pieces in an interactive 3D experience with CHESSORA.">
+    <link rel="stylesheet" href="/src/explore.css">
+    <title>Explore the Board — CHESSORA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<a href="/index.html" class="site-logo" aria-label="CHESSORA — return home">
+    <span class="site-logo-text">CHE<span class="logo-s1">S</span><span class="logo-s2">S</span>ORA</span>
+</a>
+<div class="explore-page">
+
+    <header class="explore-header">
+
+        <a class="back-link" href="index.html">
+            <span>←</span> Back to the beginning
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="explore-intro">
+
+            <p class="eyebrow">THE SIX PIECES</p>
+
+            <h1>Every piece has <em>its own way.</em></h1>
+
+            <p class="intro-copy">
+                Select a piece on the board. Discover its movement.
+            </p>
+
+        </section>
+
+        <section class="exhibition">
+
+            <div class="board-stage">
+
+                <div class="stage-glow"></div>
+
+                <div class="board-container" id="explore-board">
+
+                    <div class="scene-loading" id="scene-loading">
+
+                        <span class="loading-symbol">♞</span>
+
+                        <span>Preparing the board</span>
+
+                    </div>
+
+                </div>
+
+                <div class="board-interface">
+
+                    <div class="selected-piece-label" id="selected-piece-label">
+
+                        <div class="selected-piece-heading">
+
+                            <span class="selection-indicator"></span>
+
+                            <span id="selected-piece-name">SELECT A PIECE</span>
+
+                        </div>
+
+                        <p
+                                class="selected-piece-description"
+                                id="selected-piece-description"
+                                hidden
+                        ></p>
+
+                    </div>
+
+                    <button
+                            class="restore-button"
+                            id="show-all-pieces"
+                            type="button"
+                            hidden
+                    >
+                        <span>↺</span>
+                        Show all pieces
+                    </button>
+
+                </div>
+
+                <div class="board-instruction" id="board-instruction">
+
+                    <span class="instruction-icon">✦</span>
+
+                    <span>SELECT ANY PIECE ON THE BOARD</span>
+
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+        <section class="closing-line">
+
+            <p>Six pieces. One board. <em>Endless possibilities.</em></p>
+
+            <a href="learn.html">
+                Continue to the foundations <span>→</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="explore-footer">
+
+        <span>CHESSORA</span>
+
+        <span>THE ART OF CHESS</span>
+        <span>© 2026</span>
+
+    </footer>
+
+</div>
+
+<script type="module" src="/src/explore.js"></script>
+
+</body>
+</html>

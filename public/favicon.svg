@@ -1,0 +1,54 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f8e2ad"/>
+            <stop offset=".35" stop-color="#d6aa64"/>
+            <stop offset=".7" stop-color="#a87536"/>
+            <stop offset="1" stop-color="#68421f"/>
+        </linearGradient>
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff0c8"/>
+            <stop offset="1" stop-color="#b17b3d"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="64" height="64" rx="10" fill="#11120f"/>
+
+    <!-- Bishop body -->
+    <path d="
+    M32 5
+    C25 9 21 16 22 23
+    C23 29 27 33 28 39
+    L25 47
+    L20 50
+    L18 54
+    L46 54
+    L44 50
+    L39 47
+    L36 39
+    C37 33 41 29 42 23
+    C43 16 39 9 32 5Z"
+          fill="url(#gold)" stroke="#f1d49a" stroke-width="1"/>
+
+    <!-- Mitre slit -->
+    <path d="M25 14 L37 26"
+          stroke="#251a10" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M25 13 L37 25"
+          stroke="#f6d99f" stroke-width=".8" stroke-linecap="round"/>
+
+    <!-- Collar -->
+    <path d="M24 39 Q32 42 40 39"
+          fill="none" stroke="#70491f" stroke-width="1.5"/>
+    <path d="M23 44 Q32 47 41 44"
+          fill="none" stroke="url(#shine)" stroke-width="1.5"/>
+
+    <!-- Pedestal -->
+    <path d="M25 47 L39 47 L43 50 L45 54
+           L19 54 L21 50Z"
+          fill="url(#gold)" stroke="#e8c487" stroke-width=".8"/>
+    <path d="M17 55 L47 55 L49 59 L15 59Z"
+          fill="url(#gold)" stroke="#e8c487" stroke-width=".8"/>
+    <path d="M15 60 L49 60 L49 62 L15 62Z"
+          fill="#9b6a32"/>
+</svg>
