@@ -1407,8 +1407,8 @@ a:focus-visible {
 
     gap: clamp(40px, 5vw, 85px);
 
-    min-height: 720px;
-    padding: clamp(35px, 4vw, 60px);
+    min-height: 600px;
+    padding: clamp(24px, 2.5vw, 38px);
     margin-top: 15px;
 }
 
@@ -2083,4 +2083,36 @@ a:focus-visible {
 
 .site-logo .logo-s2 {
     color: var(--golden-gold-light) !important;
+}
+/* =========================================
+   REDUCE INSTRUCTIONS BOX SIZE
+========================================= */
+
+.golden-workspace {
+    min-height: 0;
+    align-items: start;
+}
+
+.golden-lesson {
+    max-width: 430px;
+    padding: 22px;
+    border: 1px solid var(--golden-line);
+    background: rgba(17, 18, 15, 0.45);
+}
+/* Reduce the instructions area only */
+.golden-workspace {
+    grid-template-columns: minmax(280px, 0.72fr) minmax(480px, 1.1fr);
+}
+
+.golden-lesson {
+    max-width: 400px;
+}
+/* Refine the overall workspace container */
+.golden-workspace {
+    width: 92%;
+    max-width: 1250px;
+    min-height: 540px;
+    margin: 15px auto 0;
+    padding: 24px;
+    gap: 35px;
 }

@@ -345,6 +345,289 @@ const boardPlayerLabel =
 const lessonInstruction =
     document.getElementById("lesson-instruction");
 
+
+/* =========================================
+   CHESSORA SOUND ENGINE
+========================================= */
+
+let audioContext = null;
+let soundEnabled = true;
+
+try {
+    soundEnabled = localStorage.getItem("chessora-learn-sound") !== "off";
+} catch {
+    soundEnabled = true;
+}
+
+function getAudioContext() {
+    if (!audioContext) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return null;
+
+        audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    return audioContext;
+}
+
+function playTone(frequency, duration, options = {}) {
+    if (!soundEnabled) return;
+
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const {
+        type = "sine",
+        volume = 0.08,
+        delay = 0,
+        endFrequency = frequency
+    } = options;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    const start = ctx.currentTime + delay;
+    const end = start + duration;
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+    oscillator.frequency.exponentialRampToValueAtTime(
+        Math.max(1, endFrequency),
+        end
+    );
+
+    gain.gain.setValueAtTime(0.001, start);
+    gain.gain.linearRampToValueAtTime(volume, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, end);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(end + 0.02);
+}
+
+function playNoise(duration, volume = 0.035) {
+    if (!soundEnabled) return;
+
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const length = Math.ceil(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    const source = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    source.buffer = buffer;
+    filter.type = "lowpass";
+    filter.frequency.value = 1100;
+
+    const start = ctx.currentTime;
+
+    gain.gain.setValueAtTime(volume, start);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        start + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    source.start(start);
+    source.stop(start + duration);
+}
+
+function playChessSound(type) {
+    if (!soundEnabled) return;
+
+    switch (type) {
+        case "select":
+            playTone(720, 0.055, {
+                volume: 0.035,
+                endFrequency: 560
+            });
+            break;
+
+        case "move":
+            playNoise(0.085, 0.045);
+            playTone(155, 0.09, {
+                type: "triangle",
+                volume: 0.065,
+                endFrequency: 95
+            });
+            break;
+
+        case "capture":
+            playNoise(0.16, 0.085);
+            playTone(105, 0.19, {
+                type: "triangle",
+                volume: 0.11,
+                endFrequency: 48
+            });
+            break;
+
+        case "castle":
+            playTone(160, 0.12, {
+                type: "triangle",
+                volume: 0.065
+            });
+            playTone(205, 0.13, {
+                type: "triangle",
+                volume: 0.065,
+                delay: 0.13
+            });
+            break;
+
+        case "enpassant":
+            playNoise(0.14, 0.07);
+            playTone(125, 0.16, {
+                type: "triangle",
+                volume: 0.09,
+                endFrequency: 65
+            });
+            playTone(620, 0.2, {
+                volume: 0.035,
+                delay: 0.1,
+                endFrequency: 420
+            });
+            break;
+
+        case "promotion":
+        case "objective":
+            playTone(660, 0.22, { volume: 0.065 });
+            playTone(880, 0.28, {
+                volume: 0.07,
+                delay: 0.12
+            });
+            playTone(1180, 0.4, {
+                volume: 0.055,
+                delay: 0.25
+            });
+            break;
+
+        case "check":
+            playTone(440, 0.2, {
+                type: "triangle",
+                volume: 0.07,
+                endFrequency: 330
+            });
+            break;
+
+        case "checkmate":
+            playTone(330, 0.42, {
+                type: "triangle",
+                volume: 0.09
+            });
+            playTone(247, 0.48, {
+                type: "triangle",
+                volume: 0.085,
+                delay: 0.22
+            });
+            playTone(165, 0.8, {
+                volume: 0.075,
+                delay: 0.48,
+                endFrequency: 82
+            });
+            break;
+
+        case "draw":
+            playTone(440, 0.35, { volume: 0.055 });
+            playTone(392, 0.5, {
+                volume: 0.05,
+                delay: 0.2
+            });
+            break;
+    }
+}
+
+/* SOUND BUTTON */
+
+function createSoundControl() {
+    const frame =
+        boardContainer.closest(".golden-board-frame") ||
+        boardContainer.closest(".golden-board-area") ||
+        boardContainer.parentElement;
+
+    if (!frame || document.getElementById("golden-sound-toggle")) {
+        return;
+    }
+
+    if (getComputedStyle(frame).position === "static") {
+        frame.style.position = "relative";
+    }
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.id = "golden-sound-toggle";
+    button.className = "golden-sound-toggle";
+
+    Object.assign(button.style, {
+        position: "absolute",
+        top: "14px",
+        right: "14px",
+        zIndex: "20",
+        padding: "9px 14px",
+        border: "1px solid rgba(196, 160, 90, 0.55)",
+        borderRadius: "4px",
+        background: "#191a16",
+        color: "#e8dfca",
+        fontFamily: "inherit",
+        fontSize: "12px",
+        letterSpacing: "1px",
+        cursor: "pointer"
+    });
+
+    function updateButton() {
+        button.innerHTML = soundEnabled
+            ? "♫ &nbsp; Sound on"
+            : "♪ &nbsp; Sound off";
+
+        button.setAttribute(
+            "aria-label",
+            soundEnabled ? "Turn sounds off" : "Turn sounds on"
+        );
+
+        button.setAttribute("aria-pressed", String(soundEnabled));
+    }
+
+    button.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+
+        try {
+            localStorage.setItem(
+                "chessora-learn-sound",
+                soundEnabled ? "on" : "off"
+            );
+        } catch {
+            // Sound still works without local storage.
+        }
+
+        updateButton();
+
+        if (soundEnabled) {
+            playChessSound("select");
+        }
+    });
+
+    updateButton();
+    frame.appendChild(button);
+}
+
 /* =========================================
    MOVE HELPERS
 ========================================= */
@@ -748,6 +1031,28 @@ function executeMove(move) {
 
     focusSquare = move.to;
 
+    /* PLAY CHESS MOVE SOUND */
+
+    if (move.special === "castle") {
+        playChessSound("castle");
+    }
+    else if (move.special === "en-passant") {
+        playChessSound("enpassant");
+    }
+    else if (move.special === "promotion") {
+        playChessSound("promotion");
+    }
+    else if (capturedPiece) {
+        playChessSound("capture");
+    }
+    else if (isKingInCheck(position, position.turn)) {
+        playChessSound("check");
+    }
+    else {
+        playChessSound("move");
+    }
+
+
     const action = {
         from: move.from,
         to: move.to,
@@ -960,6 +1265,7 @@ function completeChallenge() {
         completedCount,
         currentIndex + 1
     );
+    playChessSound("objective");
 
     isBusy = false;
 
@@ -1078,6 +1384,7 @@ function handleBoardSquareClick(square) {
     /* SELECT PLAYER PIECE */
 
     if (piece && getPieceColor(piece) === playerColor) {
+        playChessSound("select");
         selectedSquare = square;
 
         selectedMoves = getLegalMoves(
@@ -1352,6 +1659,7 @@ window.addEventListener("pagehide", () => {
 
 try {
     buildLessonStarts();
+    createSoundControl();
     initializeBoard();
 } catch (error) {
     console.error("CHESSORA: lesson setup failed.", error);
